@@ -1,0 +1,61 @@
+[project]
+name = "libvips-processing"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.116.1",
+    "ffmpeg-python>=0.2.0",
+    "opencv-python>=4.12.0.88",
+    "pillow>=11.3.0",
+    "psutil>=7.0.0",
+    "python-multipart>=0.0.20",
+    "pyvips>=3.0.0",
+    "uvicorn>=0.35.0",
+]
+
+[dependency-groups]
+dev = [
+    "codespell>=2.4.1",
+    "mypy>=1.17.1",
+    "pre-commit>=4.3.0",
+    "pytest>=8.4.1",
+    "pytest-cov>=6.2.1",
+    "ruff>=0.12.8",
+]
+
+[tool.pytest]
+pythonpath = "./src"
+
+[tool.pytest.ini_options]
+addopts = "--junitxml=./result/pytest_result.xml --cov=src --cov-report html:result/html"
+filterwarnings = [
+    "ignore::UserWarning",
+    'ignore:function ham\(\) is deprecated:DeprecationWarning',
+    "ignore:module 'sre_constants' is deprecated:DeprecationWarning",
+    "ignore::SyntaxWarning",
+]
+
+[tool.ruff]
+extend-exclude = []
+line-length = 124
+exclude = ["tests/*"]
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = 124
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "B", "SIM", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["F401", "F841"]
+"test_*.py" = ["F401", "F841"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.params.Depends", "fastapi.Query", "fastapi.params.Query"]
+
+[tool.mypy]
+files = ["src"]
+exclude = ["tests/"]
+ignore_missing_imports = true
