@@ -13,6 +13,7 @@ The purpose of this project is to provide a Docker image template for further im
 - Python 3.13.6 with UV package manager
 - Docker Desktop / Docker + Compose
 
+
 ## Getting Started (Windows)
 ### Deploy
 1. Clone the repository:
@@ -76,5 +77,23 @@ or as a standalone tool:
 uvx mypy .\src\
 ```
 
+## Docker Images & New Dockerfile
+
+This branch introduces the following updates:
+
+* **New Dockerfile-simple**: a lightweight template base with a reduced set of dependencies.
+* **Prebuilt Docker image on DockerHub**: ready-to-use image for faster deployment.
+
+### Available Image
+
+* **Template base image** (without installed requirements, based on [Dockerfile-simple](docker/Dockerfile-simple)`):
+
+```bash
+docker pull cyberneticransomware/python-image-processing:1.0.0
+```
+
+This image is a template and can be used directly or as a starting point for further development.
+
+
 ## Useful links and documentation
-- placeholder: [placeholder](___)
+- Dockerhub image: [Dockerhub](https://hub.docker.com/repository/docker/cyberneticransomware/python-image-processing/general)
